@@ -63,7 +63,7 @@ Installation
     pip install pydynamodb
 
 Run tests with local DynamoDB
-~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------
 Install Local DDB, please see: `Deploying DynamoDB locally on your computer`_. \
 If you want to run tests with local DDB, please make sure environment variables are set properly.
 
