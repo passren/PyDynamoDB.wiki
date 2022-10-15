@@ -28,11 +28,10 @@ Cursor iteration
         print(row)
 
 
-Query with parameters
+Query with complex parameters
 ~~~~~~~~~~~~~~~~~~~~~~
 
-PyDynamoDB is able to serialize the parameters which passed to DDB \
-and deserialize the response to Python built-in types.
+PyDynamoDB is able to serialize the parameters which passed to DDB.
 
 .. code:: python
 
@@ -41,17 +40,10 @@ and deserialize the response to Python built-in types.
                     aws_secret_access_key="aws_secret_access_key"
                      region_name="region_name").cursor()
     cursor.execute("""INSERT INTO "ddb_table_name" VALUE {
-                        'partition_key' = ?,
-                        'sort_key' = ?,
-                        'col_str' = ?,
-                        'col_num' = ?,
-                        'col_byte' = ?,
-                        'col_ss' = ?,
-                        'col_ns' = ?,
-                        'col_bs' = ?,
-                        'col_list' = ?,
-                        'col_map' = ?,
-                        'col_nested' = ?
+                        'partition_key' = ?, 'sort_key' = ?,
+                        'col_str' = ?, 'col_num' = ?, 'col_byte' = ?,
+                        'col_ss' = ?, 'col_ns' = ?, 'col_bs' = ?,
+                        'col_list' = ?, 'col_map' = ?, 'col_nested' = ?
                     }""", ["pkey_value", "skey_value", "str", 100, b"ABC", # String, Number, Bytes
                             {"str", "str"}, {100, 100}, {b"A", b"B"}, # String/Numnber/Bytes Set
                             ["str", 100, b"ABC"],  # List
@@ -59,9 +51,18 @@ and deserialize the response to Python built-in types.
                             ["str", 100, {"key1": "val"}] # Nested Structure
                         ])
 
-    cursor.execute('SELECT * FROM "ddb_table_name" WHERE partition_key = ?', ["key_value"])
+    cursor.execute('SELECT col_nested FROM "ddb_table_name" WHERE partition_key = ?', ["pkey_value"])
     print(cursor.fetchall())
 
+
+Handle Result Set
+~~~~~~~~~~~~~~~~~~~~~~
+PyDynamoDB is able to deserialize the result set to Python built-in data types.
+
+.. code:: python
+
+    cursor.execute('SELECT col_nested FROM "ddb_table_name" WHERE partition_key = ? AND sort_key = ?', ["pkey_value", "skey_value"])
+    assert cursor.fetchone() == (["str", 100, {"key1": "val"}])
 
 
 Run tests with local DynamoDB
