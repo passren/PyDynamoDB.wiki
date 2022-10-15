@@ -61,3 +61,15 @@ Installation
 .. code:: shell
 
     pip install pydynamodb
+
+Run tests with local DynamoDB
+~~~~~~~~~~~~~~~~~~~~~~~~
+Install Local DDB, please see: `Deploying DynamoDB locally on your computer`_. \
+If you want to run tests with local DDB, please make sure environment variables are set properly.
+
+.. code:: shell
+
+    USE_LOCAL_DDB=true
+    LOCAL_DDB_ENDPOINT_URL=http://localhost:8000
+
+.. _`Deploying DynamoDB locally on your computer`: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html
