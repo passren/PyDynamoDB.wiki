@@ -67,6 +67,62 @@ PyDynamoDB is able to deserialize the result set to Python built-in data types.
     assert cursor.fetchone() == (["str", 100, {"key1": "val"}])
 
 
+Description of Result Set
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+DDB is a NoSQL database. That means except key schema, the data in each row may have flexible columns or types. \
+PyDynamoDB cannot get a completed result set description before fetching all result data. So you have to use \
+fetch* method to iterate the whole result set, then call cursor.description to get the full columns description.
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(aws_access_key_id="aws_access_key_id",
+                    aws_secret_access_key="aws_secret_access_key"
+                     region_name="region_name").cursor()
+    cursor.execute('SELECT * FROM "ddb_table_name"')
+    print(cursor.fetchall())
+    print(cursor.description)
+
+
+SQLAlchemy
+~~~~~~~~~~~
+Install SQLAlchemy with ``pip install "SQLAlchemy>=1.0.0, <2.0.0"``.
+Supported SQLAlchemy is 1.0.0 or higher and less than 2.0.0.
+
+The connection string has the following format:
+
+.. code:: text
+
+    dynamodb://{aws_access_key_id}:{aws_secret_access_key}@dynamodb.{region_name}.amazonaws.com:443?verify=false&...
+
+.. code:: python
+
+    from pydynamodb import sqlalchemy_dynamodb
+    from sqlalchemy.engine import create_engine
+    from sqlalchemy.sql.schema import Column, MetaData, Table
+
+    conn_str = (
+            "dynamodb://{aws_access_key_id}:{aws_secret_access_key}@dynamodb.{region_name}.amazonaws.com:443"
+            + "?verify=false"
+        )
+    conn_str = conn_str.format(
+            aws_access_key_id=aws_access_key_id,
+            aws_secret_access_key=aws_secret_access_key,
+            region_name=region_name,
+        )
+    engine = create_engine(conn_str)
+    with engine.connect() as connection:
+        many_rows = Table("many_rows", MetaData(), 
+                        Column('key_partition', String, nullable=False),
+                        Column('key_sort', Integer),
+                        Column('col_str', String),
+                        Column('col_num', Numeric)
+                )
+        rows = conn.execute(many_rows.select()).fetchall()
+        print(rows)
+
+
 Run tests with local DynamoDB
 ~~~~~~~~~~~~~~~~~~~~~~~~
 Install Local DDB, please see: `Deploying DynamoDB locally on your computer`_. \
