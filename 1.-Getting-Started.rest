@@ -61,7 +61,9 @@ PyDynamoDB is able to deserialize the result set to Python built-in data types.
 
 .. code:: python
 
-    cursor.execute('SELECT col_nested FROM "ddb_table_name" WHERE partition_key = ? AND sort_key = ?', ["pkey_value", "skey_value"])
+    cursor.execute("""
+         SELECT col_nested FROM "ddb_table_name" WHERE partition_key = ? AND sort_key = ?
+    """, ["pkey_value", "skey_value"])
     assert cursor.fetchone() == (["str", 100, {"key1": "val"}])
 
 
