@@ -61,7 +61,8 @@ with connect() as conn:
 ```
 
 ## Reference
-Please refer to boto3 API: 
+Please refer to boto3 API:
+
 [DynamoDB.Client.batch_execute_statement](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb.html#DynamoDB.Client.batch_execute_statement)
 
 [DynamoDB.Client.execute_transaction](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb.html#DynamoDB.Client.execute_transaction)
