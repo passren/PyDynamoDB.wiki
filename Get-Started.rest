@@ -1,0 +1,122 @@
+PyDynamoDB is a Python `DB API 2.0 (PEP 249)`_ client for `Amazon DynamoDB`_. 
+
+.. _`DB API 2.0 (PEP 249)`: https://www.python.org/dev/peps/pep-0249/
+.. _`Amazon DynamoDB`: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+
+Requirements
+--------------
+* Python
+
+  - CPython 3.7 3.8 3.9 3.10
+
+
+Dependencies
+--------------
+* Boto3 (Python SDK for AWS Services)
+
+  - boto3 >= 1.21.0
+  - botocore >= 1.24.7
+
+* Tenacity (Retry Utility for API calling)
+
+  - tenacity >= 4.1.0
+
+* SQLAlchemy (The ORM Toolkit for Python, only required if using PyDynamoDB Dialect)
+
+  - SQLAlchemy >= 1.0.0, < 2.0.0
+
+* Pyparsing (The approach to creating andexecuting simple grammars)
+
+  - pyparsing >= 3.0.0
+
+Installation
+--------------
+.. code:: shell
+
+    pip install pydynamodb
+
+
+Getting Started
+---------------
+
+Usage
+-----
+
+
+Basic usage
+~~~~~~~~~~~
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(aws_access_key_id="aws_access_key_id",
+                    aws_secret_access_key="aws_secret_access_key"
+                     region_name="region_name").cursor()
+    cursor.execute('SELECT * FROM "ddb_table_name"')
+    print(cursor.fetchall())
+
+
+Cursor iteration
+~~~~~~~~~~~~~~~~
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(aws_access_key_id="aws_access_key_id",
+                    aws_secret_access_key="aws_secret_access_key"
+                     region_name="region_name").cursor()
+    cursor.execute('SELECT * FROM "ddb_table_name"')
+    rows = cursor.fetchall()
+    for row in rows:
+        print(row)
+
+
+Query with parameters
+~~~~~~~~~~~~~~~~~~~~~~
+
+PyDynamoDB is able to serialize the parameters which passed to DDB \
+and deserialize the response to Python built-in types.
+
+.. code:: python
+
+    from pydynamodb import connect
+    cursor = connect(aws_access_key_id="aws_access_key_id",
+                    aws_secret_access_key="aws_secret_access_key"
+                     region_name="region_name").cursor()
+    cursor.execute("""INSERT INTO "ddb_table_name" VALUE {
+                        'partition_key' = ?,
+                        'sort_key' = ?,
+                        'col_str' = ?,
+                        'col_num' = ?,
+                        'col_byte' = ?,
+                        'col_ss' = ?,
+                        'col_ns' = ?,
+                        'col_bs' = ?,
+                        'col_list' = ?,
+                        'col_map' = ?,
+                        'col_nested' = ?
+                    }""", ["pkey_value", "skey_value", "str", 100, b"ABC", # String, Number, Bytes
+                            {"str", "str"}, {100, 100}, {b"A", b"B"}, # String/Numnber/Bytes Set
+                            ["str", 100, b"ABC"],  # List
+                            {"key1": "val", "key2": "val"}, # Map
+                            ["str", 100, {"key1": "val"}] # Nested Structure
+                        ])
+
+    cursor.execute('SELECT * FROM "ddb_table_name" WHERE partition_key = ?', ["key_value"])
+    print(cursor.fetchall())
+
+
+
+Run tests with local DynamoDB
+~~~~~~~~~~~~~~~~~~~~~~~~
+Install Local DDB, please see: `Deploying DynamoDB locally on your computer`_. \
+If you want to run tests with local DDB, please make sure environment variables are set properly.
+
+.. code:: shell
+
+    USE_LOCAL_DDB=true
+    LOCAL_DDB_ENDPOINT_URL=http://localhost:8000
+
+.. _`Deploying DynamoDB locally on your computer`: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html
