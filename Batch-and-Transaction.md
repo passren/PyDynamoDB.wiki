@@ -1,13 +1,14 @@
-In boto3, _**batch_execute_statement**_ is the way to run statements with batch. Please refer to boto3 API: [DynamoDB.Client.batch_execute_statement](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb.html#DynamoDB.Client.batch_execute_statement)
+In boto3, _**batch_execute_statement**_ is the way to run statements with batch.
+Please refer to boto3 API: [DynamoDB.Client.batch_execute_statement](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb.html#DynamoDB.Client.batch_execute_statement)
 
+## Batch Model
 With PyDynamoDB, there are two ways to run statements with batch model.
 
 ### cursor.executemany
 ```Python
 sql = """
     INSERT INTO table VALUE {
-        'key_partition': ?, 'key_sort': ?, 
-        'col': ?, ...
+        'key_partition': ?, 'key_sort': ?, 'col': ?, ...
     }
 """
 params = [
@@ -21,7 +22,7 @@ cursor.executemany(sql_many_rows_, params_)
 
 ### connection.autocommit = False
 Once setting autocommit to True, it will trigger run statements with batch model.
-You can't have both read(SELECT) and write(INSERT/UPDATE/DELETE) statements between False and True switch.
+Not allowed to have both read(SELECT) and write(INSERT/UPDATE/DELETE) statements between False and True switch.
 DDL operations are not supported for batch model also.
 ```Python
 with connect() as conn:
@@ -31,4 +32,19 @@ with connect() as conn:
     cursor.execute("INSERT INTO ...", [param, ...])
     ...
     conn.autocommit = True
+```
+
+## Transaction
+You are allowed to use begin() and commit() for a block of statements execution for transaction.
+Not allowed to have both read(SELECT) and write(INSERT/UPDATE/DELETE) statements in one transaction.
+rollback() is not supported.
+### connection.begin ... connection.commit()
+```Python
+with connect() as conn:
+    conn.begin()
+    cursor = conn.cursor()
+    cursor.execute("INSERT INTO ...", [param, ...])
+    cursor.execute("UPDATE ...", [param, ...])
+    cursor.executemany("INSERT INTO ...", [[param, ...], [param, ...], ...])
+    conn.commit()
 ```
