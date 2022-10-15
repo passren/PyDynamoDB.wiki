@@ -1,6 +1,3 @@
-In boto3, _**batch_execute_statement**_ is the way to run statements with batch.
-Please refer to boto3 API: [DynamoDB.Client.batch_execute_statement](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb.html#DynamoDB.Client.batch_execute_statement)
-
 ## Batch Model
 With PyDynamoDB, there are three ways to run statements with batch model.
 
@@ -62,3 +59,7 @@ with connect() as conn:
     cursor.executemany("INSERT INTO ...", [[param, ...], [param, ...], ...])
     conn.commit()
 ```
+
+## Reference
+Please refer to boto3 API: [DynamoDB.Client.batch_execute_statement](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb.html#DynamoDB.Client.batch_execute_statement)
+[DynamoDB.Client.execute_transaction](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb.html#DynamoDB.Client.execute_transaction)
