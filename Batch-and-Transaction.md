@@ -2,7 +2,7 @@ In boto3, _**batch_execute_statement**_ is the way to run statements with batch.
 Please refer to boto3 API: [DynamoDB.Client.batch_execute_statement](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/dynamodb.html#DynamoDB.Client.batch_execute_statement)
 
 ## Batch Model
-With PyDynamoDB, there are two ways to run statements with batch model.
+With PyDynamoDB, there are three ways to run statements with batch model.
 
 ### cursor.executemany
 ```Python
@@ -52,7 +52,7 @@ with connect() as conn:
 You are allowed to use begin() and commit() for a block of statements execution for transaction.
 Not allowed to have both read(SELECT) and write(INSERT/UPDATE/DELETE) statements in one transaction.
 rollback() is not supported.
-### connection.begin ... connection.commit()
+### begin(), commit()
 ```Python
 with connect() as conn:
     conn.begin()
