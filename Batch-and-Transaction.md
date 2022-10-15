@@ -21,7 +21,7 @@ cursor.executemany(sql_many_rows_, params_)
 ```
 
 ### connection.autocommit = False
-Once setting autocommit to True, it will trigger run statements with batch model.
+Once setting autocommit to True, it will trigger to run statements with batch model. (If created multiply cursors within a connection, this way will trigger the batch execution for all cursors)
 Not allowed to have both read(SELECT) and write(INSERT/UPDATE/DELETE) statements between False and True switch.
 DDL operations are not supported for batch model also.
 ```Python
@@ -29,9 +29,23 @@ with connect() as conn:
     cursor = conn.cursor()
     conn.autocommit = False
     cursor.execute("INSERT INTO ...", [param, ...])
-    cursor.execute("INSERT INTO ...", [param, ...])
+    cursor.execute("UPDATE ...", [param, ...])
+    cursor.executemany("INSERT INTO ...", [[param, ...], [param, ...], ...])
     ...
     conn.autocommit = True
+```
+
+### cursor.flush()
+Set autocommit to False, then use flush() to run the statements with batch model for the current cursor.
+```Python
+with connect() as conn:
+    cursor = conn.cursor()
+    conn.autocommit = False
+    cursor.execute("INSERT INTO ...", [param, ...])
+    cursor.execute("UPDATE ...", [param, ...])
+    cursor.executemany("INSERT INTO ...", [[param, ...], [param, ...], ...])
+    ...
+    cursor.flush()
 ```
 
 ## Transaction
