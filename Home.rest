@@ -70,5 +70,8 @@ If you want to run tests with local DDB, please make sure environment variables 
 
     USE_LOCAL_DDB=true
     LOCAL_DDB_ENDPOINT_URL=http://localhost:8000
+    AWS_DEFAULT_REGION=cn-north-1
+    AWS_ACCESS_KEY_ID=xxxx
+    AWS_SECRET_ACCESS_KEY=xxxx
 
 .. _`Deploying DynamoDB locally on your computer`: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html
