@@ -26,7 +26,7 @@ Features
 * Limit supported in SELECT statement
 * MySQL-Like statements for DDL operations (CREATE TABLE, ALTER TABLE, DROP TABLE)
 * MySQL-Like statements for Utility operations (LIST/SHOW TABLES, DESC TABLE)
-* Auto data type conversion for parameters and result set
+* Auto data type conversion for parameters and result set (Including date and datetime)
 * Transaction and Batch operations
 
 Requirements
