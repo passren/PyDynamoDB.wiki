@@ -87,10 +87,9 @@ fetch* method to iterate the whole result set, then call cursor.description to g
 
 Data/Datatime & Annotation Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-DDB can only support limited data types. To extend the data type support, PyDynamoDB can support 
-for date and datetime conversion when you pass the datetime type data into write operations. It will 
-be stored in DDB with ISO 8601 format as string. If want to get correct type, you could use Annotation 
-Functions in read operations to convert back.
+DDB can only support limited data types. PyDynamoDB is able to support date and datetime conversion 
+when you write the this kind of type data. The data will be stored in DDB with ISO 8601 format as string. 
+If want to get correct type back, you could use Annotation Functions in read operations.
 
 Available Functions
 ^^^^^^^^^^^^^^^^^^^^
