@@ -92,8 +92,8 @@ for date and datetime conversion when you pass the datetime type data into write
 be stored in DDB with ISO 8601 format as string. If want to get correct type, you could use Annotation 
 Functions in read operations to convert back.
 
-Available Functions:
---------------------
+Available Functions
+^^^^^^^^^^^^^^^^^^^^
 * **DATE(column [, 'date format'])** - Use ISO 8601 to convert data by default. For the special format, the second parameter should be given.
 * **DATETIME(column [, 'datetime format'])** - Use ISO 8601 to convert data by default. For the special format, the second parameter should be given.
 * **NUMBER(column)** - Convert to float
