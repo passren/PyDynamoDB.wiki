@@ -122,3 +122,13 @@ Read data:
             WHERE key_partition = 'pk_value' AND key_sort = 0
     """
 
+Column Alias in SELECT
+~~~~~~~~~~~~~~~~~~~~~~~
+You could set alias for columns in select statement.
+.. code:: python
+
+    cursor.execute("""
+            SELECT DATE(col_date) col1, DATETIME(col_datetime) col2 FROM "ddb_table_name"
+            WHERE key_partition = 'pk_value' AND key_sort = 0
+    """
+    assert [d[0] for d in cursor.description] == ["col1", "col2"]
