@@ -125,6 +125,7 @@ Read data:
 Column Alias in SELECT
 ~~~~~~~~~~~~~~~~~~~~~~~
 You could set alias for columns in select statement.
+
 .. code:: python
 
     cursor.execute("""
