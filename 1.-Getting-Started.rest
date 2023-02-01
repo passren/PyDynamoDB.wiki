@@ -133,3 +133,104 @@ You could set alias for columns in select statement.
             WHERE key_partition = 'pk_value' AND key_sort = 0
     """
     assert [d[0] for d in cursor.description] == ["col1", "col2"]
+
+Credentials
+~~~~~~~~~~~~~~~~~~~~~~~
+Support `Boto3 credentials`_.
+
+.. _`Boto3 credentials`: http://boto3.readthedocs.io/en/latest/guide/configuration.html
+
+Passing credentials as parameters
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(aws_access_key_id="aws_access_key_id",
+                     aws_secret_access_key="aws_secret_access_key",
+                     region_name="region_name").cursor()
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(aws_access_key_id="aws_access_key_id",
+                     aws_secret_access_key="aws_secret_access_key",
+                     aws_session_token="aws_session_token",
+                     region_name="region_name").cursor()
+
+Multi-factor authentication
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+You will be prompted to enter the MFA code.
+The program execution will be blocked until the MFA code is entered.
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(duration_seconds=3600,
+                     serial_number="arn:aws:iam::ACCOUNT_NUMBER_WITHOUT_HYPHENS:mfa/MFA_DEVICE_ID",
+                     region_name="region_name").cursor()
+
+Shared credentials file
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The shared credentials file has a default location of ~/.aws/credentials.
+
+If you use the default profile, there is no need to specify credential information.
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(region_name="region_name").cursor()
+
+You can also specify a profile other than the default.
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(profile_name="profile_name",
+                     region_name="region_name").cursor()
+
+Assume role provider
+^^^^^^^^^^^^^^^^^^^^
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(role_arn="role_arn",
+                     role_session_name="PyDynamoDB-session",
+                     duration_seconds=3600,
+                     region_name="region_name").cursor()
+
+Assume role provider with MFA
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+You will be prompted to enter the MFA code.
+The program execution will be blocked until the MFA code is entered.
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(role_arn="role_arn",
+                     role_session_name="PyDynamoDB-session",
+                     duration_seconds=3600,
+                     serial_number="arn:aws:iam::ACCOUNT_NUMBER_WITHOUT_HYPHENS:mfa/MFA_DEVICE_ID",
+                     region_name="region_name").cursor()
+
+Instance profiles
+^^^^^^^^^^^^^^^^^
+
+No need to specify credential information.
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(region_name="region_name").cursor()
