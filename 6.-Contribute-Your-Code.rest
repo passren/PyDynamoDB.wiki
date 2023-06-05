@@ -1,8 +1,14 @@
-To run the test cases of PyDynamoDB project, you have to set the environment variables appropriately.
+Class Architecture
+----------
+Before starting your development, please refer to the class architecture below to understand how PyDynamoDB works:
 
+.. image:: https://user-images.githubusercontent.com/7568620/198166476-a19a1f8f-e8df-49fb-aaf6-c0edb90fefe4.png
+   :alt: PyDynamoDB drawio
 
 Environment Variables
 ----------
+To run the test cases of PyDynamoDB project, you have to set the environment variables appropriately.
+
 .. code:: sh
 
 	# Use Local or Remote DDB
