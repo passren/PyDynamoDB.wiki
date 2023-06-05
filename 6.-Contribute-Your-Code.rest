@@ -38,3 +38,12 @@ Environment Variables
 Development in VS Code
 ----------
 If you are using VS Code, just put all the Environment Variables above into .env file. Then place .env file into the root folder of workspace.
+
+Code Formatting
+----------
+Use black & flake8 to format source code before code commit.
+
+.. code:: sh
+
+	black pydynamodb
+	flake8 pydynamodb
