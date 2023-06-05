@@ -1,3 +1,5 @@
+It would be appreciated if you would like to contribute to this project.
+
 Class Architecture
 ----------
 Before starting your development, please refer to the class architecture below to understand how PyDynamoDB works:
