@@ -6,8 +6,8 @@ Basic usage
     from pydynamodb import connect
 
     cursor = connect(aws_access_key_id="aws_access_key_id",
-                    aws_secret_access_key="aws_secret_access_key"
-                     region_name="region_name").cursor()
+                    aws_secret_access_key="aws_secret_access_key",
+                    region_name="region_name").cursor()
     cursor.execute('SELECT * FROM "ddb_table_name"')
     print(cursor.fetchall())
 
@@ -20,8 +20,8 @@ Cursor iteration
     from pydynamodb import connect
 
     cursor = connect(aws_access_key_id="aws_access_key_id",
-                    aws_secret_access_key="aws_secret_access_key"
-                     region_name="region_name").cursor()
+                    aws_secret_access_key="aws_secret_access_key",
+                    region_name="region_name").cursor()
     cursor.execute('SELECT * FROM "ddb_table_name"')
     rows = cursor.fetchall()
     for row in rows:
@@ -78,12 +78,26 @@ fetch* method to iterate the whole result set, then call cursor.description to g
     from pydynamodb import connect
 
     cursor = connect(aws_access_key_id="aws_access_key_id",
-                    aws_secret_access_key="aws_secret_access_key"
-                     region_name="region_name").cursor()
+                    aws_secret_access_key="aws_secret_access_key",
+                    region_name="region_name").cursor()
     cursor.execute('SELECT * FROM "ddb_table_name"')
     print(cursor.fetchall())
     print(cursor.description)
 
+Dict Result Set (Supported from 0.5.0)
+~~~~~~~~~~~~~~~~~~~~~~
+Dict Result Set will return the dataset as dictionary structure.
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(aws_access_key_id="aws_access_key_id",
+                    aws_secret_access_key="aws_secret_access_key",
+                    region_name="region_name",
+                    cursor_class=DictCursor).cursor()
+    cursor.execute('SELECT * FROM "ddb_table_name"')
+    print(cursor.fetchall())
 
 Data/Datatime & Annotation Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
