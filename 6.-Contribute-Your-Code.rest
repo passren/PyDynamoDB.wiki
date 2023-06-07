@@ -4,7 +4,7 @@ Class Architecture
 ----------
 Before starting your development, please refer to the class architecture below to understand how PyDynamoDB works:
 
-.. image:: https://raw.githubusercontent.com/passren/docs/2e5ac2270a0b8ea1493a9e7619515216872c3fc6/PyDynamoDB.drawio.png
+.. image:: https://raw.githubusercontent.com/passren/docs/main/PyDynamoDB.drawio.png
    :alt: PyDynamoDB drawio
 
 Environment Variables
