@@ -37,8 +37,8 @@ PyDynamoDB is able to serialize the parameters which passed to DDB.
 
     from pydynamodb import connect
     cursor = connect(aws_access_key_id="aws_access_key_id",
-                    aws_secret_access_key="aws_secret_access_key"
-                     region_name="region_name").cursor()
+                    aws_secret_access_key="aws_secret_access_key",
+                    region_name="region_name").cursor()
     cursor.execute("""INSERT INTO "ddb_table_name" VALUE {
                         'partition_key' = ?, 'sort_key' = ?,
                         'col_str' = ?, 'col_num' = ?, 'col_byte' = ?,
