@@ -238,6 +238,19 @@ Serial Number and MFA token code are required.
                      token_code="7766933",
                      region_name="region_name").cursor()
 
+Assume role provider with SAML
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code:: python
+
+    from pydynamodb import connect
+
+    cursor = connect(role_arn="role_arn",
+                     duration_seconds=3600,
+                     principal_arn="principal_arn",
+                     saml_assertion="saml_assertion",
+                     region_name="region_name").cursor()
+
 Assume role provider with Web Identity
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
