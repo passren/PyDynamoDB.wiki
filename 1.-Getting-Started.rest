@@ -1,7 +1,7 @@
 Basic usage
 ~~~~~~~~~~~
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
@@ -10,12 +10,12 @@ Basic usage
                     region_name="region_name").cursor()
     cursor.execute('SELECT * FROM "ddb_table_name"')
     print(cursor.fetchall())
-
+```
 
 Cursor iteration
 ~~~~~~~~~~~~~~~~
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
@@ -26,14 +26,14 @@ Cursor iteration
     rows = cursor.fetchall()
     for row in rows:
         print(row)
-
+```
 
 Query with complex parameters
 ~~~~~~~~~~~~~~~~~~~~~~
 
 PyDynamoDB is able to serialize the parameters which passed to DDB.
 
-.. code:: python
+```python
 
     from pydynamodb import connect
     cursor = connect(aws_access_key_id="aws_access_key_id",
@@ -53,19 +53,19 @@ PyDynamoDB is able to serialize the parameters which passed to DDB.
 
     cursor.execute('SELECT col_nested FROM "ddb_table_name" WHERE partition_key = ?', ["pkey_value"])
     print(cursor.fetchall())
-
+```
 
 Handle Result Set
 ~~~~~~~~~~~~~~~~~~~~~~
 PyDynamoDB is able to deserialize the result set to Python built-in data types.
 
-.. code:: python
+```python
 
     cursor.execute("""
          SELECT col_nested FROM "ddb_table_name" WHERE partition_key = ? AND sort_key = ?
     """, ["pkey_value", "skey_value"])
     assert cursor.fetchone() == (["str", 100, {"key1": "val"}])
-
+```
 
 Description of Result Set
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -73,7 +73,7 @@ DDB is a NoSQL database. That means except key schema, the data in each row may 
 PyDynamoDB cannot get a completed result set description before fetching all result data. So you have to use \
 fetch* method to iterate the whole result set, then call cursor.description to get the full columns description.
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
@@ -83,12 +83,13 @@ fetch* method to iterate the whole result set, then call cursor.description to g
     cursor.execute('SELECT * FROM "ddb_table_name"')
     print(cursor.fetchall())
     print(cursor.description)
+```
 
 Dict Result Set (Supported from 0.5.0)
 ~~~~~~~~~~~~~~~~~~~~~~
 Dict Result Set will return the dataset as dictionary structure.
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
@@ -98,6 +99,7 @@ Dict Result Set will return the dataset as dictionary structure.
                     cursor_class=DictCursor).cursor()
     cursor.execute('SELECT * FROM "ddb_table_name"')
     print(cursor.fetchall())
+```
 
 Data/Datatime & Annotation Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -114,7 +116,7 @@ Available Functions
 
 Write date & datetime data:
 
-.. code:: python
+```python
 
     from datetime import date, datetime
 
@@ -126,27 +128,30 @@ Write date & datetime data:
     cursor.execute(sql, [
         "pk_value", 0, date(2022, 10, 18), datetime(2022, 10, 18, 13, 55, 34),
     ])
+```
 
 Read data:
 
-.. code:: python
+```python
 
     cursor.execute("""
             SELECT DATE(col_date), DATETIME(col_datetime) FROM "ddb_table_name"
             WHERE key_partition = 'pk_value' AND key_sort = 0
     """
+```
 
 Column Alias in SELECT
 ~~~~~~~~~~~~~~~~~~~~~~~
 You could set alias for columns in select statement.
 
-.. code:: python
+```python
 
     cursor.execute("""
             SELECT DATE(col_date) col1, DATETIME(col_datetime) col2 FROM "ddb_table_name"
             WHERE key_partition = 'pk_value' AND key_sort = 0
     """
     assert [d[0] for d in cursor.description] == ["col1", "col2"]
+```
 
 Credentials
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -157,15 +162,15 @@ Support `Boto3 credentials`_.
 Passing credentials as parameters
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
     cursor = connect(aws_access_key_id="aws_access_key_id",
                      aws_secret_access_key="aws_secret_access_key",
                      region_name="region_name").cursor()
-
-.. code:: python
+```
+```python
 
     from pydynamodb import connect
 
@@ -173,6 +178,7 @@ Passing credentials as parameters
                      aws_secret_access_key="aws_secret_access_key",
                      aws_session_token="aws_session_token",
                      region_name="region_name").cursor()
+```
 
 Multi-factor authentication
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -180,14 +186,14 @@ Multi-factor authentication
 You will be prompted to enter the MFA code.
 The program execution will be blocked until the MFA code is entered.
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
     cursor = connect(duration_seconds=3600,
                      serial_number="arn:aws:iam::ACCOUNT_NUMBER_WITHOUT_HYPHENS:mfa/MFA_DEVICE_ID",
                      region_name="region_name").cursor()
-
+```
 Shared credentials file
 ^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -195,25 +201,25 @@ The shared credentials file has a default location of ~/.aws/credentials.
 
 If you use the default profile, there is no need to specify credential information.
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
     cursor = connect(region_name="region_name").cursor()
-
+```
 You can also specify a profile other than the default.
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
     cursor = connect(profile_name="profile_name",
                      region_name="region_name").cursor()
-
+```
 Assume role provider
 ^^^^^^^^^^^^^^^^^^^^
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
@@ -221,13 +227,13 @@ Assume role provider
                      role_session_name="PyDynamoDB-session",
                      duration_seconds=3600,
                      region_name="region_name").cursor()
-
+```
 Assume role provider with MFA
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Serial Number and MFA token code are required.
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
@@ -237,11 +243,11 @@ Serial Number and MFA token code are required.
                      serial_number="arn:aws:iam::ACCOUNT_NUMBER_WITHOUT_HYPHENS:mfa/MFA_DEVICE_ID",
                      token_code="7766933",
                      region_name="region_name").cursor()
-
+```
 Assume role provider with SAML
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
@@ -250,11 +256,11 @@ Assume role provider with SAML
                      principal_arn="principal_arn",
                      saml_assertion="saml_assertion",
                      region_name="region_name").cursor()
-
+```
 Assume role provider with Web Identity
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
@@ -264,14 +270,15 @@ Assume role provider with Web Identity
                      web_identity_token="web_identity_token",
                      provider_id="www.amazon.com",
                      region_name="region_name").cursor()
-
+```
 Instance profiles
 ^^^^^^^^^^^^^^^^^
 
 No need to specify credential information.
 
-.. code:: python
+```python
 
     from pydynamodb import connect
 
     cursor = connect(region_name="region_name").cursor()
+```
