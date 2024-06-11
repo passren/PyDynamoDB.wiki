@@ -140,16 +140,16 @@ Read data:
     """
 ```
 
-Data/Datatime & Annotation Functions
+String Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Available Functions
 ^^^^^^^^^^^^^^^^^^^^
-* **SUBSTR(column, start, length)**
-* **REPLACE(column, pattern, replacement)**
-* **TRIM(column, character)**
-* **UPPER(column)**
-* **LOWER(column)**
+* **SUBSTR(column, start, length)** - Extract and return a substring with a predefined length starting at a specified position in a source string
+* **REPLACE(column, pattern, replacement)** - Return a copy of a string with each instance of a substring replaced by another substring
+* **TRIM(column, character)** - Return a copy of a string that has specified characters removed from the beginning and the end of a string
+* **UPPER(column)** - Return a copy of a string with all of the characters converted to uppercase
+* **LOWER(column)** - 	Return a copy of a string with all the characters converted to lowercase
 
 Column Alias in SELECT
 ~~~~~~~~~~~~~~~~~~~~~~~
