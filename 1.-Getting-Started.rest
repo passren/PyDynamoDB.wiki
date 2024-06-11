@@ -140,6 +140,17 @@ Read data:
     """
 ```
 
+Data/Datatime & Annotation Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Available Functions
+^^^^^^^^^^^^^^^^^^^^
+* **SUBSTR(column, start, length)**
+* **REPLACE(column, pattern, replacement)**
+* **TRIM(column, character)**
+* **UPPER(column)**
+* **LOWER(column)**
+
 Column Alias in SELECT
 ~~~~~~~~~~~~~~~~~~~~~~~
 You could set alias for columns in select statement.
