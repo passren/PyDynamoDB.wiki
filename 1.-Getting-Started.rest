@@ -206,6 +206,7 @@ The program execution will be blocked until the MFA code is entered.
                      serial_number="arn:aws:iam::ACCOUNT_NUMBER_WITHOUT_HYPHENS:mfa/MFA_DEVICE_ID",
                      region_name="region_name").cursor()
 ```
+
 Shared credentials file
 ^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -228,6 +229,7 @@ You can also specify a profile other than the default.
     cursor = connect(profile_name="profile_name",
                      region_name="region_name").cursor()
 ```
+
 Assume role provider
 ^^^^^^^^^^^^^^^^^^^^
 
@@ -240,6 +242,7 @@ Assume role provider
                      duration_seconds=3600,
                      region_name="region_name").cursor()
 ```
+
 Assume role provider with MFA
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -256,6 +259,7 @@ Serial Number and MFA token code are required.
                      token_code="7766933",
                      region_name="region_name").cursor()
 ```
+
 Assume role provider with SAML
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -269,6 +273,7 @@ Assume role provider with SAML
                      saml_assertion="saml_assertion",
                      region_name="region_name").cursor()
 ```
+
 Assume role provider with Web Identity
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -283,6 +288,7 @@ Assume role provider with Web Identity
                      provider_id="www.amazon.com",
                      region_name="region_name").cursor()
 ```
+
 Instance profiles
 ^^^^^^^^^^^^^^^^^
 
