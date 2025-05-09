@@ -4,6 +4,14 @@ Class Architecture
 ----------
 Before starting your development, please refer to the class architecture below to understand how PyDynamoDB works:
 
+.. mermaid::
+
+    graph TD;
+        A-->B;
+        A-->C;
+        B-->D;
+        C-->D;
+
 .. image:: https://raw.githubusercontent.com/passren/docs/main/PyDynamoDB.drawio.png
    :alt: PyDynamoDB drawio
 
