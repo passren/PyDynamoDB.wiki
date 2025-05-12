@@ -1,7 +1,7 @@
 ```mermaid
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
+classDiagram
+    classC *-- classD
+    classA <|-- classB
+    classE o-- classF
+    classG --> classH
 ```
