@@ -1,12 +1,9 @@
+### Main Class Diagram
 ```mermaid
 classDiagram
     Connection --> Cursor
     Cursor --> DynamoDBResultSet
     DynamoDBResultSet --> Executor
-    DirctCursor --> DynamoDBDictResultSet
-    DynamoDBDictResultSet --> Executor
-    Cursor <|-- DirctCursor
-    DynamoDBResultSet <|-- DynamoDBDictResultSet
     Executor <|-- DmlStatementExecutor
     Executor <|-- DdlExecutor
     Executor <|-- UtilListTablesExecutor
@@ -15,7 +12,6 @@ classDiagram
     Executor <|-- UtilDescGlobalTableExecutor
     DmlStatementExecutor <|-- DmlBatchExecutor
     DmlBatchExecutor <|-- DmlTransactionExecutor
-    DmlStatementExecutor <|-- DmlStatementDictExecutor
     DdlExecutor <|-- DdlCreateExecutor
     DdlExecutor <|-- DdlDropGlobalExecutor
     DdlExecutor <|-- DdlCreateGlobalExecutor
@@ -32,14 +28,40 @@ classDiagram
     DdlBase <|-- DdlDrop
     UtilBase <|-- UtilDescBase
     UtilBase <|-- UtilListBase
+
+```
+
+### Superset Related Class Diagram
+```mermaid
+classDiagram
     Connection --> SupersetCursor
+    Cursor <|-- SupersetCursor
     DynamoDBResultSet <|-- SupersetResultSet
     SupersetCursor --> SupersetResultSet
     SupersetResultSet --> SupersetStatementExecutor
     DmlStatementExecutor <|-- SupersetStatementExecutor
+    SQLParser --> Statement
+    SQLParser *-- DmlBase
+    DmlBase <|-- DmlSelect
+    Statement --> SupersetStatementExecutor
     DmlSelect <|-- SupersetSelect
     QueryDB <|-- SqliteFileQueryDB
     SqliteFileQueryDB <|-- SqliteMemQueryDB
     QueryDBConfig --> QueryDB
     QueryDB --> SupersetStatementExecutor
+
+```
+
+### Dict Related Class Diagram
+```mermaid
+classDiagram
+    Connection --> Cursor
+    Cursor --> DynamoDBResultSet
+    DynamoDBResultSet --> Executor
+    DirctCursor --> DynamoDBDictResultSet
+    DynamoDBDictResultSet --> Executor
+    Cursor <|-- DirctCursor
+    DynamoDBResultSet <|-- DynamoDBDictResultSet
+    Executor <|-- DmlStatementExecutor
+    DmlStatementExecutor <|-- DmlStatementDictExecutor
 ```
