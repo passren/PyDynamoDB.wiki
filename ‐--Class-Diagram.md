@@ -43,6 +43,9 @@ classDiagram
     SQLParser --> Statement
     SQLParser *-- DmlBase
     DmlBase <|-- DmlSelect
+    DmlBase <|-- DmlInsert
+    DmlBase <|-- DmlUpdate
+    DmlBase <|-- DmlDelete
     Statement --> SupersetStatementExecutor
     DmlSelect <|-- SupersetSelect
     QueryDB <|-- SqliteFileQueryDB
