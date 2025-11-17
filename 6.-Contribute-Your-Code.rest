@@ -47,7 +47,7 @@ Development in VS Code
 ----------
 If you are using VS Code, just put all the Environment Variables above into .env file. Then place .env file into the root folder of workspace.
 
-Here is a sample of .env file
+Here is a sample of .env file as minimum requirements
 
 .. code:: shell
 
