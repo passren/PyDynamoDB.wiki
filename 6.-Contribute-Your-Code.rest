@@ -55,3 +55,18 @@ Use black & flake8 to format source code before code commit.
 
 	black pydynamodb
 	flake8 pydynamodb
+
+Run tests with local DynamoDB
+------------------------------
+Install Local DDB, please see: `Deploying DynamoDB locally on your computer`_. \
+If you want to run tests with local DDB, please make sure environment variables are set properly.
+
+.. code:: shell
+
+    USE_LOCAL_DDB=true
+    LOCAL_DDB_ENDPOINT_URL=http://localhost:8000
+    AWS_DEFAULT_REGION=us-east-1
+    AWS_ACCESS_KEY_ID=dummy
+    AWS_SECRET_ACCESS_KEY=dummy
+
+.. _`Deploying DynamoDB locally on your computer`: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.DownloadingAndRunning.html
