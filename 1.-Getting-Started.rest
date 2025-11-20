@@ -87,7 +87,7 @@ fetch* method to iterate the whole result set, then call cursor.description to g
 
 Dict Result Set (Supported from 0.5.0)
 ~~~~~~~~~~~~~~~~~~~~~~
-Dict Result Set will return the dataset as dictionary structure.
+Dict Result Set will return the dataset as a list of Dict structure.
 
 ```python
 
@@ -100,6 +100,13 @@ Dict Result Set will return the dataset as dictionary structure.
     cursor.execute('SELECT * FROM "ddb_table_name"')
     print(cursor.fetchall())
 ```
+The dataset looks like this:
+```json
+
+    [{"col1": "value", "col2": ["subset"...]}, {"col1": "value", "col2": ["subset"...]}, ...]
+
+```
+It's easy to convert into json string with json.dumps function.
 
 Data/Datatime & Annotation Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
